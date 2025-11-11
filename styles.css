@@ -1,0 +1,43 @@
+/* Diseño limpio y claro */
+:root{
+  --bg:#0b1220; --card:#101827; --text:#e5e7eb; --muted:#93a2b8;
+  --border:#22304e; --primary:#4f7cff; --primary-2:#3f68db;
+  --ok:#10b981; --warn:#f59e0b; --bad:#ef4444;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+.container{max-width:1200px;margin:32px auto;padding:0 16px}
+header h1{margin:.2rem 0 0 0;font-size:1.6rem}
+.muted{color:var(--muted)}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.table-wrap{overflow:auto}
+
+table.wb{width:100%;border-collapse:collapse}
+table.wb th, table.wb td{border-bottom:1px solid var(--border);padding:8px}
+table.wb thead th{background:#0e1627;text-align:left}
+table.wb tfoot td{background:#0d1422}
+.section td{background:#0f1b34;color:#9fb3d9;font-weight:700}
+.center{text-align:center}
+.right{text-align:right}
+.out{opacity:.95}
+.strong{font-weight:800}
+
+input[type="number"]{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:#0b1324;color:var(--text)}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{cursor:pointer;border:0;border-radius:10px;padding:12px 16px;background:var(--primary);color:white}
+.actions .secondary{background:#1b243a}
+
+.cg-box{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.cg-box div{background:#0e1627;border:1px dashed var(--border);border-radius:12px;padding:10px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+.aircraft-img{height:56px;object-fit:contain;filter:brightness(1.1)}
+
+.form{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.form label{display:grid;gap:4px;font-size:.95rem;color:var(--muted)}
+.form input[type="number"]{width:100%}
+.form button{margin-top:4px;border-radius:10px;background:var(--primary);border:0;color:#fff;padding:10px;cursor:pointer}
+.result{margin-top:6px;font-weight:700}

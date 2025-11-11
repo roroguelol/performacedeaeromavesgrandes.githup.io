@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>peso y balance</title> 
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Peso y Balance(727) y %MAC(DC9 Y 737)</h1>
+      <p class="muted">Ingresa datos y presiona <b>Calcular</b>. Los pasajeros convierten <b>Cantidad × 170 lb</b> automáticamente. Las demás filas ingresan <b>peso en lb</b> directo. Los <b>momentos</b> se calculan como <code>peso × distancia (plg)</code>.</p>
+    </header>
+
+    <section class="card">
+      <h2>Tabla de elementos</h2>
+      <div class="table-wrap">
+        <table class="wb">
+          <thead>
+            <tr>
+              <th style="min-width:200px">ELEMENTOS</th>
+              <th>Cantidad</th>
+              <th>PESOS (lb)</th>
+              <th>DISTANCIAS (plg)</th>
+              <th>MOMENTOS</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-rows">
+            <tr data-row="bow">
+              <td><b>BOW</b></td>
+              <td class="center">—</td>
+              <td><input type="number" id="bowWeight" placeholder="ej. 105500"></td>
+              <td><input type="number" id="bowArm" placeholder="(plg)"></td>
+              <td class="out" id="bowMoment">0</td>
+            </tr>
+
+            <tr class="section"><td colspan="5">PAX</td></tr>
+            <tr data-row="pax-fwd">
+              <td>Delantera</td>
+              <td><input type="number" id="paxFwdQty" placeholder="0"></td>
+              <td class="out" id="paxFwdWeight">0</td>
+              <td><input type="number" id="paxFwdArm" placeholder="582"></td>
+              <td class="out" id="paxFwdMoment">0</td>
+            </tr>
+            <tr data-row="pax-aft">
+              <td>Trasera</td>
+              <td><input type="number" id="paxAftQty" placeholder="0"></td>
+              <td class="out" id="paxAftWeight">0</td>
+              <td><input type="number" id="paxAftArm" placeholder="1028"></td>
+              <td class="out" id="paxAftMoment">0</td>
+            </tr>
+
+            <tr class="section"><td colspan="5">CARGA</td></tr>
+            <tr data-row="cargo-fwd">
+              <td>Delantera</td>
+              <td class="center">—</td>
+              <td><input type="number" id="cargoFwdWeight" placeholder="lb"></td>
+              <td><input type="number" id="cargoFwdArm" placeholder="680"></td>
+              <td class="out" id="cargoFwdMoment">0</td>
+            </tr>
+            <tr data-row="cargo-aft">
+              <td>Trasera</td>
+              <td class="center">—</td>
+              <td><input type="number" id="cargoAftWeight" placeholder="lb"></td>
+              <td><input type="number" id="cargoAftArm" placeholder="1166"></td>
+              <td class="out" id="cargoAftMoment">0</td>
+            </tr>
+
+            <tr class="section"><td colspan="5">FUEL</td></tr>
+            <tr data-row="fuel-1">
+              <td>Tank 1</td>
+              <td class="center">—</td>
+              <td><input type="number" id="fuel1Weight" placeholder="lb"></td>
+              <td><input type="number" id="fuel1Arm" placeholder="996.1"></td>
+              <td class="out" id="fuel1Moment">0</td>
+            </tr>
+            <tr data-row="fuel-3">
+              <td>Tank 3</td>
+              <td class="center">—</td>
+              <td><input type="number" id="fuel3Weight" placeholder="lb"></td>
+              <td><input type="number" id="fuel3Arm" placeholder="996.1"></td>
+              <td class="out" id="fuel3Moment">0</td>
+            </tr>
+            <tr data-row="fuel-2">
+              <td>Tank 2</td>
+              <td class="center">—</td>
+              <td><input type="number" id="fuel2Weight" placeholder="lb"></td>
+              <td><input type="number" id="fuel2Arm" placeholder="914.2"></td>
+              <td class="out" id="fuel2Moment">0</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="totals">
+              <td class="right">SUMA DE PESOS</td>
+              <td></td>
+              <td class="out strong" id="totalWeight">0</td>
+              <td class="right">SUMA MOMENTOS</td>
+              <td class="out strong" id="totalMoment">0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="actions">
+        <button id="calcBtn">Calcular</button>
+        <button id="clearBtn" class="secondary">Limpiar</button>
+      </div>
+      <div class="cg-box">
+        <div><b>CG (plg)</b>: <span id="cgIn">—</span></div>
+        <div><b>CG × 1000 (Índice)</b>: <span id="cgIndex">—</span></div>
+        <small class="muted">CG (plg) = Suma de Momentos / Suma de Pesos. Índice mostrado como ejemplo (×1000) siguiendo tu plantilla.</small>
+      </div>
+    </section>
+
+    <section class="grid3">
+      <article class="card">
+        <header class="flex-between">
+          <h2>%MAC — B727</h2>
+          <img src="img/727.jpg" alt="B727" class="aircraft-img" />
+        </header>
+        <div class="form">
+          <label>CG (plg)
+            <input type="number" id="cg727" placeholder="(se autollenará del CG calculado)">
+          </label>
+          <label>LEMAC
+            <input type="number" id="lemac727" value="860.5">
+          </label>
+          <label>MAC
+            <input type="number" id="mac727" value="180.9">
+          </label>
+          <button data-calc="%mac" data-target="727">Calcular %MAC 727</button>
+          <div class="result">%MAC: <span id="pct727">—</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <header class="flex-between">
+          <h2>%MAC — DC9</h2>
+          <img src="img/dc9.jpg" alt="DC9" class="aircraft-img" />
+        </header>
+        <div class="form">
+          <label>CG (plg)
+            <input type="number" id="cgdc9" placeholder="(se autollenará del CG calculado)">
+          </label>
+          <label>LEMAC
+            <input type="number" id="lemacdc9" value="549.13">
+          </label>
+          <label>MAC
+            <input type="number" id="macdc9" value="141.5">
+          </label>
+          <button data-calc="%mac" data-target="dc9">Calcular %MAC DC9</button>
+          <div class="result">%MAC: <span id="pctdc9">—</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <header class="flex-between">
+          <h2>%MAC — B737</h2>
+          <img src="img/737.jpg" alt="B737" class="aircraft-img" />
+        </header>
+        <div class="form">
+          <label>CG (plg)
+            <input type="number" id="cg737" placeholder="(se autollenará del CG calculado)">
+          </label>
+          <label>LEMAC
+            <input type="number" id="lemac737" value="625">
+          </label>
+          <label>MAC
+            <input type="number" id="mac737" value="134">
+          </label>
+          <button data-calc="%mac" data-target="737">Calcular %MAC 737</button>
+          <div class="result">%MAC: <span id="pct737">—</span></div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="muted">
+      <p>Pagina hecha por(Guevara Carranza, Contreras Cuadros y Agreda Campos)</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
